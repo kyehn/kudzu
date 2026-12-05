@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "opencode2api";
-  version = "1.5.2-unstable-2026-11-29";
+  version = "1.5.2-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "jasonxu114514";
     repo = "opencode2api";
-    rev = "fc7744a50945244c4bb0e0946c5154d1ced801b1";
-    hash = "sha256-opu8VX7rND3SWyo4cNZnGdlI0OBvEnfICtC4ONlGkfA=";
+    rev = "2e938ef0e3d030ceee7036a4cec8ee44d859d959";
+    hash = "sha256-VwQ9CjWeU/JyE2c2hIc6SMbwSKelKqGZHH2ADAlt/BY=";
   };
 
   vendorHash = "sha256-aUaU0T9WF/6jMnrujCyVy2ElH5rm/rHhPS0vD1/pKL8=";
