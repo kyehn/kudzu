@@ -32,6 +32,7 @@
         riffdiff
         time
         which
+        rfv
         (
           (python314.override {
             stripTests = true;

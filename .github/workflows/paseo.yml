@@ -56,7 +56,6 @@ jobs:
             ~/.paseo
             ~/.pi/agent/sessions
             ~/.local/state/maki
-            ~/.dsh/sessions
             ~/.local/share/opencode/opencode.db
             ~/.local/share/cortexkit/magic-context
             ~/.gradle/caches/modules-2
@@ -78,16 +77,12 @@ jobs:
       - working-directory: ${{ github.event.repository.name }}
         run: |
           set -euo pipefail
-          mkdir -p "$HOME/.paseo" "$HOME/.config/maki" "$HOME/.dsh" "$HOME/.config/opencode" "$HOME/.dsh" "$HOME/.config/cortexkit" "$HOME/.pi/agent/extensions" "$HOME/.opencode2api"
-          nix profile add nixpkgs#fd nixpkgs#ripgrep nixpkgs#skills nixpkgs#openspec nixpkgs#rtk .#maki nixpkgs#bun nixpkgs#pnpm .#opencode2api --impure
+          mkdir -p "$HOME/.paseo" "$HOME/.config/maki" "$HOME/.config/opencode" "$HOME/.config/cortexkit" "$HOME/.pi/agent/extensions"
+          nix profile add nixpkgs#fd nixpkgs#ripgrep nixpkgs#skills nixpkgs#openspec nixpkgs#rtk .#maki nixpkgs#bun --impure
           npm install --global --yes @getpaseo/cli
           install -m 0644 .github/paseo-config.json ~/.paseo/config.json
-          install -m 0644 .github/opencode2api-config.json ~/.opencode2api/config.json
-          nohup opencode2api -config "$HOME/.opencode2api/config.json" > "$HOME/.opencode2api/opencode2api.log" 2>&1 &
           nix build --print-build-logs --print-out-paths --impure .#maki-config --out-link /tmp/maki-config && install -m 0644 /tmp/maki-config/init.lua ~/.config/maki/init.lua && install -m 0644 /tmp/maki-config/permissions.toml ~/.config/maki/permissions.toml && install -m 0644 /tmp/maki-config/mcp.toml ~/.config/maki/mcp.toml && rm -rf /tmp/maki-config
           install -m 0644 .github/AGENTS.md ~/.config/maki/AGENTS.md
-          npm install --global --yes @deepseek-ai/dsh@latest
-          nix build --print-build-logs --print-out-paths --impure .#dsh-cordis-patch --out-link /tmp/dsh-cordis-patch && install -m 0644 /tmp/dsh-cordis-patch ~/.dsh/cordis.patch.yml && rm -rf /tmp/dsh-cordis-patch
           npm install --global --yes @opencode/cli
           nix build --verbose --print-build-logs --print-out-paths --impure .#opencode-config --out-link /tmp/opencode-config && install -m 0644 /tmp/opencode-config ~/.config/opencode/opencode.json && rm -f /tmp/opencode-config
           install -m 0644 .github/AGENTS.md ~/.config/opencode/AGENTS.md
@@ -109,7 +104,6 @@ jobs:
           }
           EOF
           overlays/providers-config.py
-          install -m 0600 /dev/null ~/.dsh/.credentials.yaml && yq -i '.version = 1 | .refs.OPENCODE_API_KEY = "public" | .refs.DEEPSEEK_API_KEY = "none" | .refs.NVIDIA_API_KEY = strenv(NVIDIA_API_KEY)' ~/.dsh/.credentials.yaml
         working-directory: ${{ github.event.repository.name }}
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -119,7 +113,6 @@ jobs:
         env:
           PI_SKIP_VERSION_CHECK: "1"
           PI_TELEMETRY: "0"
-          DSH_TELEMETRY_DISABLED: 1
           OPENCODE_DISABLE_AUTOUPDATE: true
           OPENCODE_DISABLE_DEFAULT_PLUGINS: true
           OPENCODE_EXPERIMENTAL_PARALLEL: true
@@ -157,15 +150,11 @@ jobs:
           mkdir -p ~/.pi/agent/extensions/pi-rtk-optimizer ~/.pi/agent/extensions/pi-permission-system
           install -m 0644 overlays/pi-rtk-optimizer-config.json ~/.pi/agent/extensions/pi-rtk-optimizer/config.json
           install -m 0644 overlays/pi-permission-system-config.json ~/.pi/agent/extensions/pi-permission-system/config.json
-          rm -rf ~/.dsh/profiles/web/
-          dsh --profile paseo --from-default-profile web --dump-config > /dev/null
-          dsh plugin --profile paseo add dsh-permission-rules
           if [[ '${{ inputs.pair-link }}' == 'true' ]]; then
             paseo onboard --relay --voice disable
           else
             paseo onboard --relay --voice disable > /dev/null
           fi
-          paseo plugin install npm:paseo-dsh-direct
       - run: tail -f "$HOME/.paseo/daemon.log"
       - if: ${{ always() && steps.onboard.outcome == 'success' }}
         run: |
@@ -179,7 +168,6 @@ jobs:
             ~/.paseo
             ~/.pi/agent/sessions
             ~/.local/state/maki
-            ~/.dsh/sessions
             ~/.local/share/opencode/opencode.db
             ~/.local/share/cortexkit/magic-context
             ~/.gradle/caches/modules-2

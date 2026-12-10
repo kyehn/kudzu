@@ -17,7 +17,6 @@ writeText "settings.json" (
     packages = [
       "npm:pi-background-tasks"
       "npm:@dietrichgebert/ponytail"
-      "npm:context-mode"
       "npm:@cortexkit/pi-magic-context"
       "npm:@juicesharp/rpiv-ask-user-question"
       "npm:@juicesharp/rpiv-todo"

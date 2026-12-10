@@ -1,22 +1,11 @@
 { inputs, ... }:
 
 final: prev: {
-  nix =
-    if (prev.stdenv.hostPlatform.isLinux && prev.stdenv.targetPlatform.isAarch64) then
-      prev.nixVersions.nix_2_34
-    else if (prev.stdenv.hostPlatform.isLinux) then
-      inputs.nix.packages."${prev.stdenv.hostPlatform.system}".default
-    else
-      prev.nixVersions.latest;
-  nix-update = prev.nix-update.overrideAttrs (oldAttrs: {
-    patches = (oldAttrs.patches or [ ]) ++ [ ./nix-update-materialize-flake.patch ];
-  });
+  nix = inputs.nix.packages."${prev.stdenv.hostPlatform.system}".default;
   fast-nix-gc = prev.callPackage ./fast-nix-gc.nix { };
   opencode-config = prev.callPackage ./opencode-config.nix { };
-  opencode2api = prev.callPackage ./opencode2api.nix { };
   maki = prev.callPackage ./maki.nix { };
   maki-config = prev.callPackage ./maki-config.nix { };
-  dsh-cordis-patch = prev.callPackage ./dsh-cordis-patch.nix { };
   pi-agent-settings = prev.callPackage ./pi-agent-settings.nix { };
   pi-agent-mcp = prev.callPackage ./pi-agent-mcp.nix { };
   rfv = prev.writeShellScriptBin "rfv" (
