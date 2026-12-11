@@ -15,6 +15,14 @@ MAKI_PROVIDERS = Path.home() / ".config" / "maki" / "providers.toml"
 PROVIDER_NAMES = ("nvidia",)
 
 
+def protocol_for_package(package_name: str | None) -> str:
+    if package_name == "@ai-sdk/anthropic":
+        return "anthropic"
+    if package_name == "@ai-sdk/openai":
+        return "openai-responses"
+    return "openai"
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description="Configure providers for maki",
@@ -42,6 +50,7 @@ def main(argv: list[str] | None = None) -> None:
             "openai-responses": [],
             "anthropic": [],
         }
+        default_protocol = protocol_for_package(entry.get("npm"))
         for model_id in official_model_ids:
             model = entry["models"].get(model_id)
             if model is None or model.get("status") == "deprecated":
@@ -58,13 +67,8 @@ def main(argv: list[str] | None = None) -> None:
                 and cost.get("output") == 0
             ):
                 continue
-            package_name = (model.get("provider") or {}).get("npm")
-            if package_name == "@ai-sdk/anthropic":
-                models["anthropic"].append((model_id, model))
-            elif package_name == "@ai-sdk/openai":
-                models["openai-responses"].append((model_id, model))
-            else:
-                models["openai"].append((model_id, model))
+            package_name = (model.get("provider") or {}).get("npm") or entry.get("npm")
+            models[protocol_for_package(package_name)].append((model_id, model))
         for protocol, provider_models in models.items():
             if not provider_models:
                 continue
@@ -125,7 +129,10 @@ def main(argv: list[str] | None = None) -> None:
                 "models": model_configs,
                 "default_model": provider_models[0][0],
             }
-            new_providers[f"{provider}-{protocol}"] = provider_config
+            name = (
+                provider if protocol == default_protocol else f"{provider}-{protocol}"
+            )
+            new_providers[name] = provider_config
     existing_raw = (
         tomllib.loads(MAKI_PROVIDERS.read_text(encoding="utf-8"))
         if MAKI_PROVIDERS.exists()

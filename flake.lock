@@ -111,16 +111,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796414828,
-        "narHash": "sha256-HB2kYCdgEQXPWHeJdBFsFGP/9HPs85H8c50cIILSI4E=",
+        "lastModified": 1796934270,
+        "narHash": "sha256-wOjz0Pj4847bYtAUC7NIzunSeOuZKgnKdet33L1Zco4=",
         "owner": "DeterminateSystems",
         "repo": "nix-src",
-        "rev": "90aa86e46c7837286517eb40248b9dd0f8803459",
+        "rev": "c767ae7a4446ed6ab469bd44b3850ea11bb91bb2",
         "type": "github"
       },
       "original": {
         "owner": "DeterminateSystems",
-        "ref": "v3.24.5",
+        "ref": "v3.25.0",
         "repo": "nix-src",
         "type": "github"
       }
@@ -155,11 +155,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796850218,
-        "narHash": "sha256-muiUP9dkJ75Z1zratzqlMerI9Fh3nUzxYlpegktVZvY=",
+        "lastModified": 1796948462,
+        "narHash": "sha256-R+N6h6Lo1zMO2OeYfuSjfXI4cbwuTnh+SqJFBflhG3A=",
         "owner": "kyehn",
         "repo": "nix-on-droid",
-        "rev": "0f2ca732dcf04e50177e5dbec1fc592168122874",
+        "rev": "f707571f4824961176905c12fa96847b466c2ec9",
         "type": "github"
       },
       "original": {

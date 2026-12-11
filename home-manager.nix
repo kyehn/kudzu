@@ -112,20 +112,16 @@
         column_meters_0 = [
           "CPU"
           "Memory"
-          "Swap"
         ];
         column_meter_modes_0 = [
-          1
           1
           1
         ];
         column_meters_1 = [
           "Tasks"
-          "DiskIO"
-          "NetworkIO"
+          "Swap"
         ];
         column_meter_modes_1 = [
-          2
           2
           2
         ];
