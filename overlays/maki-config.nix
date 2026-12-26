@@ -39,7 +39,10 @@ linkFarm "maki" [
           };
           provider = {
             default_model = "nvidia/minimaxai/minimax-m3.1-flash";
-            allowed_models = [ "nvidia*/*" ];
+            allowed_models = [
+              "nvidia*/*"
+              "kilo*/*"
+            ];
             excluded_models = [ ];
             max_retries = 12;
             max_timeout_retries = 17;

@@ -29,7 +29,6 @@
         ncurses
         netcat-openbsd
         openssh
-        riffdiff
         time
         which
         rfv

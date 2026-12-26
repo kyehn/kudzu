@@ -140,6 +140,9 @@ jobs:
           skills add morganlinton/BeautifulRust --agent zed --global --yes
           skills add maxrave-dev/kotlin-footguns --agent zed --global --yes
           skills add drjacky/claude-android-ninja --agent zed --global --yes
+          skills add ehmo/platform-design-skills --agent zed --global --yes
+          skills add asimawdah/material-expressive-skill --agent zed --global --yes
+          skills add nextlevelbuilder/ui-ux-pro-max-skill --agent zed --global --yes
           skills add amElnagdy/guard-skills --agent zed --global --yes
           skills add https://github.com/Aas-ee/open-webSearch --skill open-websearch --agent zed --global --yes
           skills add getpaseo/paseo --agent zed --global --yes
