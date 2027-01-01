@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 jobs:
   ENCODING-BOT:
-    timeout-minutes: 332
+    timeout-minutes: 337
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@main
@@ -27,16 +27,25 @@ jobs:
           path: bot.db
           key: ${{ github.workflow }}-${{ github.run_id }}
           restore-keys: ${{ github.workflow }}-
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg mkvtoolnix
-      - continue-on-error: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          ./run.sh
-          ./run.sh logs
-      - continue-on-error: true
+          gh release download latest -R MartinEesmaa/FFmpeg-Builds -p '*-linux64-nonfree.tar.xz' -O /tmp/ffmpeg.tar.xz --clobber
+          sudo tar -xJf /tmp/ffmpeg.tar.xz -C /usr/local/bin --strip-components=2 --wildcards '*/bin/ffmpeg_vvceasy' '*/bin/ffprobe_vvceasy'
+          sudo mv /usr/local/bin/ffmpeg_vvceasy /usr/local/bin/ffmpeg
+          sudo mv /usr/local/bin/ffprobe_vvceasy /usr/local/bin/ffprobe
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mkvtoolnix
+          ffmpeg -version
+          mkvmerge --version
+      - id: run
+        run: ./run.sh
+      - run: ./run.sh logs
+      - id: stop
+        if: ${{ always() && steps.run.outcome == 'success' }}
         run: ./run.sh stop
-      - uses: actions/cache/save@main
+      - if: ${{ always() && steps.stop.outcome == 'success' }}
+        uses: actions/cache/save@main
         with:
           path: bot.db
           key: ${{ github.workflow }}-${{ github.run_id }}

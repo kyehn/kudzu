@@ -81,11 +81,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798734104,
-        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
+        "lastModified": 1798844895,
+        "narHash": "sha256-AX4vn5rMy4MipHmAkZz9Y3eNPwiY9rtiqIqWpJbHh/w=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
+        "rev": "86e4c5e574927bbf1f3355718c720b2e6d722a6a",
         "type": "github"
       },
       "original": {
@@ -155,11 +155,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798765060,
-        "narHash": "sha256-Mt8NMNzXYpuHsNKUEQd+pOiTXcvuba3l3468H3aOBww=",
+        "lastModified": 1798842590,
+        "narHash": "sha256-Skm6bFuxx2f+qEfQ7JNVpq3FKt0YRZyU84fla+3n1DA=",
         "owner": "kyehn",
         "repo": "nix-on-droid",
-        "rev": "ffb7a4a5c815f47e59bb88d556e8c2474c782b69",
+        "rev": "2133242e7add59bda9ec4adb35d2c0abb3603b8a",
         "type": "github"
       },
       "original": {
