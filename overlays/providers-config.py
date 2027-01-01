@@ -12,7 +12,8 @@ import httpx
 import tomli_w
 
 MAKI_PROVIDERS = Path.home() / ".config" / "maki" / "providers.toml"
-PROVIDER_NAMES = ("nvidia",)
+PROVIDER_NAMES = ("nvidia", "kilo")
+ANONYMOUS_API_KEYS = {"kilo": "anonymous"}
 
 
 def protocol_for_package(package_name: str | None) -> str:
@@ -124,7 +125,8 @@ def main(argv: list[str] | None = None) -> None:
                 "protocol": protocol,
                 "base_url": (provider_models[0][1].get("provider") or {}).get("api")
                 or entry["api"],
-                "api_key": os.getenv(entry["env"][0], ""),
+                "api_key": os.getenv(entry["env"][0], "")
+                or ANONYMOUS_API_KEYS.get(provider, ""),
                 "discover_models": False,
                 "models": model_configs,
                 "default_model": provider_models[0][0],
